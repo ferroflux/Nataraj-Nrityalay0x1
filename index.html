@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nataraj Nrityalay</title>
+  <meta name="description"
+    content="Nataraj Nrityalay is a Kathak dance academy founded by Guru Reva Rakesh Medhekar, rooted in the Lucknow Gharana tradition. A sanctuary for classical dance, devotion, and the guru shishya parampara.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Hind:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Custom cursor -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+
+  <!-- Grain overlay -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-main">Nataraj Nrityalay</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="courses.html" class="nav-link">Courses</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-bg-parallax" id="heroBg">
+        <img src="images/nataraj-murti.jpg" alt="Nataraj, Lord Shiva as the cosmic dancer, a sacred murti at the academy" class="hero-image" loading="eager">
+        <div class="hero-vignette"></div>
+      </div>
+      <div class="hero-content reveal-up" id="heroContent">
+        <div class="hero-text">
+          <p class="hero-eyebrow">An Institution of Classical Dance</p>
+          <h1 class="hero-title">Nataraj<br>Nrityalay</h1>
+          <p class="hero-subtitle">Kathak · <em>Lucknow Gharana</em></p>
+          <p class="hero-quote">"Dance is not just an art form, but a spiritual journey."</p>
+          <a href="about.html" class="btn-primary" id="hero-cta">Explore the Academy</a>
+        </div>
+      </div>
+      <!-- Paisley decorative SVG -->
+      <div class="hero-paisley" aria-hidden="true" id="heroPaisley">
+        <svg viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="paisley-svg">
+          <path
+            d="M100 20 C140 20, 180 60, 180 100 C180 160, 140 200, 100 220 C60 200, 20 160, 20 100 C20 60, 60 20, 100 20Z"
+            stroke="#b8963e" stroke-width="0.5" fill="none" opacity="0.3" />
+          <path
+            d="M100 40 C130 40, 160 70, 160 100 C160 150, 130 185, 100 200 C70 185, 40 150, 40 100 C40 70, 70 40, 100 40Z"
+            stroke="#b8963e" stroke-width="0.5" fill="none" opacity="0.2" />
+          <circle cx="100" cy="100" r="8" stroke="#b8963e" stroke-width="0.5" fill="none" opacity="0.4" />
+          <path d="M100 100 Q120 80, 140 100 Q120 120, 100 100Z" stroke="#b8963e" stroke-width="0.5" fill="none"
+            opacity="0.3" />
+          <path d="M100 100 Q80 80, 60 100 Q80 120, 100 100Z" stroke="#b8963e" stroke-width="0.5" fill="none"
+            opacity="0.3" />
+          <path d="M100 20 L100 380 M20 200 L180 200" stroke="#b8963e" stroke-width="0.3" fill="none" opacity="0.15" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- Philosophy Strip -->
+    <section class="philosophy-strip">
+      <div class="philosophy-inner">
+        <blockquote class="philosophy-quote reveal-up">
+          <span class="quote-mark">&ldquo;</span>A celebration of rhythm, expression, and tradition.<span
+            class="quote-mark">&rdquo;</span>
+        </blockquote>
+      </div>
+      <div class="gold-divider" aria-hidden="true">
+        <span class="gold-line shimmer"></span>
+        <span class="gold-ornament shimmer">✦</span>
+        <span class="gold-line shimmer"></span>
+      </div>
+    </section>
+
+    <!-- About Teaser -->
+    <section class="about-teaser section-padded">
+      <div class="container">
+        <div class="about-teaser-grid">
+          <div class="about-teaser-text reveal-up">
+            <p class="section-eyebrow">Our Story</p>
+            <h2 class="section-heading">Where Tradition<br>Finds Its Voice</h2>
+            <p class="body-text">Nataraj Nrityalay is a sanctuary for the classical art of Kathak, rooted in the refined
+              elegance of the <em
+                title="One of the major schools of Kathak dance, known for its grace and lyrical quality">Lucknow
+                Gharana</em>. Founded by Guru Reva Rakesh Medhekar, the academy carries forward a living tradition, one
+              in which every movement is an act of devotion and every recital a conversation with the divine.</p>
+            <p class="body-text">Here, dance is not taught merely as technique. It is transmitted through the sacred
+              bond of the <em
+                title="The traditional relationship between teacher and student in Indian arts">guru shishya</em>
+              parampara, a relationship built on patience, trust, and years of shared <em
+                title="The training and practice received under a guru">taalim</em>.</p>
+            <a href="about.html" class="btn-secondary">Read Our Story</a>
+          </div>
+          <div class="about-teaser-image reveal-up delay-2">
+            <div class="image-frame image-frame--offset">
+              <img src="images/tabla.jpg" alt="Kathak students performing together at Nataraj Nrityalay" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Teach -->
+    <section class="pillars section-padded section-tinted">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <p class="section-eyebrow">The Four Pillars</p>
+          <h2 class="section-heading">What We Teach</h2>
+          <p class="section-subheading">The art of Kathak rests on four foundations, each as essential as the others.
+          </p>
+        </div>
+        <div class="what-we-teach-media reveal-up delay-1">
+          <div class="what-we-teach-media-inner">
+            <div class="what-we-teach-video">
+              <video autoplay muted loop playsinline poster="images/what-we-teach-1.jpg" aria-label="Kathak dance practice at Nataraj Nrityalay">
+                <source src="images/what-we-teach.mp4" type="video/mp4">
+                <img src="images/what-we-teach-1.jpg" alt="Kathak dance practice at Nataraj Nrityalay" loading="lazy">
+              </video>
+            </div>
+            <div class="what-we-teach-images">
+              <div class="what-we-teach-img">
+                <img src="images/what-we-teach-1.jpg" alt="Classical Kathak dance pose performed by a student of Nataraj Nrityalay" loading="lazy">
+              </div>
+              <div class="what-we-teach-img">
+                <img src="images/what-we-teach-2.jpg" alt="Saraswati Vandana, a devotional invocation performed through Kathak" loading="lazy">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card reveal-up delay-1">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 10 L30 50 M10 30 L50 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                <circle cx="30" cy="30" r="20" stroke="currentColor" stroke-width="1" fill="none" />
+                <circle cx="30" cy="30" r="4" stroke="currentColor" stroke-width="1" fill="none" />
+              </svg>
+            </div>
+            <h3 class="pillar-title">Technical Precision</h3>
+            <p class="pillar-text">Mastery of <em>tatkaar</em> (footwork), posture, and the geometric grammar of Kathak,
+              built slowly, correctly, and without compromise.</p>
+          </div>
+          <div class="pillar-card reveal-up delay-2">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 45 Q30 20, 45 45" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  fill="none" />
+                <path d="M20 38 Q30 28, 40 38" stroke="currentColor" stroke-width="1" stroke-linecap="round"
+                  fill="none" />
+                <path d="M30 20 Q35 10, 45 15 Q40 25, 30 20Z" stroke="currentColor" stroke-width="1" fill="none" />
+              </svg>
+            </div>
+            <h3 class="pillar-title">Graceful Movement</h3>
+            <p class="pillar-text">The distinctive quality of the Lucknow school, a softness in the spine and a
+              deliberateness in the wrist, makes Kathak appear effortless and utterly refined.</p>
+          </div>
+          <div class="pillar-card reveal-up delay-3">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="30" cy="22" r="10" stroke="currentColor" stroke-width="1" fill="none" />
+                <path d="M22 18 Q26 14, 30 18 Q34 14, 38 18" stroke="currentColor" stroke-width="1"
+                  stroke-linecap="round" fill="none" />
+                <path d="M18 40 Q30 32, 42 40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  fill="none" />
+                <path d="M24 32 L24 42 M36 32 L36 42" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="pillar-title">Abhinaya <span class="hindi-gloss">(Expression)</span></h3>
+            <p class="pillar-text"><em title="The art of dramatic expression in classical Indian dance">Abhinaya</em>,
+              the language of the face, the eyes, and the hands, is where dance becomes storytelling and the body
+              becomes a vessel for emotion.</p>
+          </div>
+          <div class="pillar-card reveal-up delay-4">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M15 15 L45 15 L45 45 L15 45 Z" stroke="currentColor" stroke-width="1" fill="none" />
+                <path d="M20 25 L40 25 M20 32 L40 32 M20 39 L32 39" stroke="currentColor" stroke-width="1"
+                  stroke-linecap="round" />
+                <path d="M15 22 L10 22 M15 29 L10 29" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="pillar-title">Taalim <span class="hindi-gloss">(Discipline)</span></h3>
+            <p class="pillar-text">The rigorous, patient practice of <em
+                title="Training and instruction received from a guru over years">taalim</em>, the daily sadhana that
+              separates a dancer who can perform from one who truly embodies the art.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Highlight -->
+    <section class="founder-highlight section-padded">
+      <div class="container">
+        <div class="founder-grid">
+          <div class="founder-image-wrap reveal-up">
+            <div class="founder-image-frame">
+              <img src="instructor.jpeg" alt="Guru Reva Rakesh Medhekar" loading="lazy">
+            </div>
+          </div>
+          <div class="founder-text reveal-up delay-2">
+            <p class="section-eyebrow">Founder &amp; Guru</p>
+            <h2 class="founder-name">Guru Reva<br>Rakesh Medhekar</h2>
+            <p class="body-text">A disciple of the Lucknow <em>gharana</em> tradition with decades of dedicated practice
+              and teaching, Guru Reva Rakesh Medhekar brings both technical authority and a deeply personal warmth to
+              her teaching. Her students do not merely learn steps; they learn to see dance as a form of prayer.</p>
+            <p class="body-text">Under her guidance, Nataraj Nrityalay has become a home for serious students who seek
+              not just performance, but transformation.</p>
+            <a href="about.html#founder" class="btn-secondary">Her Story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Footer Strip -->
+    <section class="cta-strip">
+      <div class="cta-strip-inner">
+        <div class="paisley-motif paisley-motif--left" aria-hidden="true"></div>
+        <div class="cta-content reveal-up">
+          <p class="section-eyebrow">Join Us</p>
+          <h2 class="cta-heading">Begin Your Journey.</h2>
+          <p class="cta-sub">The path of Kathak is long, patient, and deeply rewarding. We welcome all who come with
+            sincerity.</p>
+          <a href="contact.html" class="btn-primary" id="cta-inquiry">Send an Inquiry</a>
+        </div>
+        <div class="paisley-motif paisley-motif--right" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">Nataraj Nrityalay</p>
+        <p class="footer-devanagari">नटराज नृत्यालय</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-copy">
+        <p>&copy; 2026 Nataraj Nrityalay. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

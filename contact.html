@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Nataraj Nrityalay</title>
+  <meta name="description"
+    content="Contact Nataraj Nrityalay to inquire about Kathak training, class schedules, and enrollment. We welcome all sincere students.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Hind:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <span class="nav-logo-main">Nataraj Nrityalay</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="courses.html" class="nav-link">Courses</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header page-header--dark">
+      <div class="page-header-bg">
+        <img src="images/contact-us.jpg" alt="Nataraj Nrityalay students and Guru Reva Rakesh Medhekar at a dance event" loading="eager">
+        <div class="page-header-overlay"></div>
+      </div>
+      <div class="page-header-content reveal-up">
+        <p class="page-header-eyebrow">Reach Out</p>
+        <h1 class="page-header-title">Contact Us</h1>
+        <p class="page-header-sub">We welcome every inquiry with warmth and attention.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section section-padded">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Contact Info -->
+          <div class="contact-info reveal-up">
+            <div class="contact-info-block">
+              <h2 class="section-heading">Find Us</h2>
+              <div class="contact-detail">
+                <p class="contact-detail-label">Address</p>
+                <p class="contact-detail-value">Vishal Nagar, Pimple Nilakh, Pune, Pimpri Chinchwad, Maharashtra 411027</p>
+              </div>
+              <div class="contact-detail">
+                <p class="contact-detail-label">Phone</p>
+                <p class="contact-detail-value"><a href="tel:+917058088217">7058088217</a></p>
+              </div>
+              <div class="contact-detail">
+                <!-- TODO: confirm final email -->
+                <p class="contact-detail-label">Email</p>
+                <p class="contact-detail-value"><a
+                    href="mailto:natarajnrityalay@gmail.com">natarajnrityalay@gmail.com</a></p>
+              </div>
+              <div class="contact-detail">
+                <p class="contact-detail-label">Social</p>
+                <p class="contact-detail-value"><a href="https://youtube.com/@natarajnritaylayofficial?si=JFg2F6704_E35WOM" target="_blank" rel="noopener noreferrer">YouTube</a></p>
+              </div>
+            </div>
+            <a class="location-map" href="https://www.google.com/maps/dir/?api=1&amp;destination=18.5858493%2C73.780478&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" aria-label="Open Google Maps directions to Natarajnritay">
+              <iframe
+                src="https://www.google.com/maps?q=18.5858493%2C73.780478&amp;z=17&amp;output=embed"
+                title="Map showing Natarajnritay in Pune"
+                loading="lazy"
+                aria-hidden="true"
+                tabindex="-1">
+              </iframe>
+              <span class="location-map-link">Open Google Maps directions</span>
+            </a>
+            <div class="contact-quote">
+              <div class="gold-divider gold-divider--left">
+                <span class="gold-line shimmer"></span>
+                <span class="gold-ornament shimmer">✦</span>
+              </div>
+              <p class="contact-devanagari devanagari-inline" lang="hi">नटराज नृत्यालय में आपका स्वागत है।</p>
+              <p class="contact-devanagari-gloss">Welcome to Nataraj Nrityalay.</p>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-wrap reveal-up delay-2">
+            <h2 class="section-heading">Send an Inquiry</h2>
+            <p class="form-intro">Please share a few details about yourself. Guru Reva will be in touch personally.</p>
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-group">
+                <label for="name" class="form-label">Your Name</label>
+                <input type="text" id="name" name="name" class="form-input"
+                  placeholder="As you would like to be addressed" required autocomplete="name">
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-input" placeholder="+91 00000 00000" required
+                  autocomplete="tel">
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-group">
+                <label for="level" class="form-label">Age / Level of Interest</label>
+                <select id="level" name="level" class="form-input form-select">
+                  <option value="" disabled selected>Please select</option>
+                  <option value="child-beginner">Child (6 to 12 years), Beginner</option>
+                  <option value="teen-beginner">Teenager, Beginner</option>
+                  <option value="adult-beginner">Adult, Beginner</option>
+                  <option value="intermediate">Intermediate (some prior training)</option>
+                  <option value="advanced">Advanced (5+ years of training)</option>
+                  <option value="unsure">Not sure, would like guidance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Your Message</label>
+                <textarea id="message" name="message" class="form-input form-textarea" rows="5"
+                  placeholder="Tell us a little about yourself, your experience with dance, and what you are hoping to learn…"
+                  required></textarea>
+                <span class="form-error" aria-live="polite"></span>
+              </div>
+              <div class="form-submit">
+                <button type="submit" class="btn-primary btn-submit" id="submitBtn">
+                  <span class="btn-text">Send Inquiry</span>
+                  <span class="btn-sending" aria-hidden="true">Sending…</span>
+                </button>
+              </div>
+              <div class="form-success" id="formSuccess" aria-live="polite" role="status">
+                <span class="success-icon">✦</span>
+                <p>Your inquiry has been received. We will be in touch with you shortly. <em>Shukriya.</em></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy Quote -->
+    <section class="philosophy-strip">
+      <div class="philosophy-inner">
+        <blockquote class="philosophy-quote reveal-up">
+          <span class="quote-mark">&ldquo;</span>The path of <em>taalim</em> begins with a single step taken in
+          sincerity.<span class="quote-mark">&rdquo;</span>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">Nataraj Nrityalay</p>
+        <p class="footer-devanagari">नटराज नृत्यालय</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="courses.html">Courses</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="footer-copy">
+        <p>&copy; 2026 Nataraj Nrityalay. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
