@@ -15,6 +15,7 @@
   if (cursor && cursorDot && window.matchMedia('(pointer: fine)').matches) {
     let mouseX = 0, mouseY = 0;
     let curX = 0, curY = 0;
+    let cursorFrame = null;
 
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
@@ -25,20 +26,21 @@
       cursorDot.style.top  = mouseY + 'px';
 
       document.body.classList.add('cursor-active');
+      if (cursorFrame === null) cursorFrame = requestAnimationFrame(animateCursor);
     });
 
-    // Smooth ring follow via rAF
+    // Smooth ring follow via rAF; stops once the ring has caught up
     function animateCursor() {
       curX += (mouseX - curX) * 0.12;
       curY += (mouseY - curY) * 0.12;
       cursor.style.left = curX + 'px';
       cursor.style.top  = curY + 'px';
-      requestAnimationFrame(animateCursor);
+      const settled = Math.abs(mouseX - curX) < 0.1 && Math.abs(mouseY - curY) < 0.1;
+      cursorFrame = settled ? null : requestAnimationFrame(animateCursor);
     }
-    animateCursor();
 
     // Hover effects on interactive elements
-    const hoverTargets = document.querySelectorAll('a, button, .pillar-card, .course-card, input, textarea, select');
+    const hoverTargets = document.querySelectorAll('a, button, .pillar-card, .course-card');
     hoverTargets.forEach((el) => {
       el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hovering'));
       el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hovering'));
@@ -66,20 +68,32 @@
 
   // Mobile toggle
   if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      navLinks.classList.toggle('is-open', !expanded);
-      document.body.style.overflow = expanded ? '' : 'hidden';
-    });
+    const setMenu = (open) => {
+      navToggle.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('is-open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    const isOpen = () => navToggle.getAttribute('aria-expanded') === 'true';
+
+    navToggle.addEventListener('click', () => setMenu(!isOpen()));
 
     // Close on link click
     navLinks.querySelectorAll('.nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        navToggle.setAttribute('aria-expanded', 'false');
-        navLinks.classList.remove('is-open');
-        document.body.style.overflow = '';
-      });
+      link.addEventListener('click', () => setMenu(false));
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setMenu(false);
+        navToggle.focus();
+      }
+    });
+
+    // Close when rotating or resizing up to the desktop layout,
+    // otherwise the page would stay scroll-locked
+    window.matchMedia('(min-width: 769px)').addEventListener('change', (e) => {
+      if (e.matches) setMenu(false);
     });
   }
 
@@ -131,86 +145,6 @@
     }, { passive: true });
   }
 
-  /* ─── Contact Form ───────────────────────────────────────── */
-  const contactForm = document.getElementById('contactForm');
-  const formSuccess = document.getElementById('formSuccess');
-  const submitBtn   = document.getElementById('submitBtn');
-
-  if (contactForm) {
-    // Pre-fill level from URL param
-    const urlParams = new URLSearchParams(window.location.search);
-    const levelParam = urlParams.get('level');
-    if (levelParam) {
-      const levelSelect = document.getElementById('level');
-      if (levelSelect) {
-        // Find the matching option
-        Array.from(levelSelect.options).forEach((opt) => {
-          if (opt.value === levelParam) opt.selected = true;
-        });
-      }
-    }
-
-    // Inline validation helper
-    function showError(inputEl, msg) {
-      const errEl = inputEl.parentElement.querySelector('.form-error');
-      if (errEl) {
-        errEl.textContent = msg;
-        inputEl.style.borderBottomColor = 'var(--burgundy)';
-      }
-    }
-
-    function clearError(inputEl) {
-      const errEl = inputEl.parentElement.querySelector('.form-error');
-      if (errEl) {
-        errEl.textContent = '';
-        inputEl.style.borderBottomColor = '';
-      }
-    }
-
-    ['name', 'phone', 'message'].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.addEventListener('input', () => clearError(el));
-      }
-    });
-
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      let valid = true;
-
-      const nameEl    = document.getElementById('name');
-      const phoneEl   = document.getElementById('phone');
-      const messageEl = document.getElementById('message');
-
-      if (nameEl && !nameEl.value.trim()) {
-        showError(nameEl, 'Please enter your name.');
-        valid = false;
-      }
-
-      if (phoneEl && !phoneEl.value.trim()) {
-        showError(phoneEl, 'Please enter a phone number.');
-        valid = false;
-      }
-
-      if (messageEl && !messageEl.value.trim()) {
-        showError(messageEl, 'Please write a brief message.');
-        valid = false;
-      }
-
-      if (!valid) return;
-
-      // Simulate submission
-      if (submitBtn) submitBtn.classList.add('is-sending');
-
-      setTimeout(() => {
-        if (submitBtn)    submitBtn.classList.remove('is-sending');
-        if (contactForm)  contactForm.style.display = 'none';
-        if (formSuccess)  formSuccess.classList.add('is-visible');
-      }, 1400);
-    });
-  }
-
   /* ─── Stagger children on reveal ────────────────────────── */
   // Pillar cards, approach items, course cards get stagger from CSS delay classes
   // This ensures the parent reveal triggers child stagger properly
@@ -223,13 +157,16 @@
   });
 
   /* ─── Video Viewport Pause/Play ─────────────────────────── */
-  const autoplayVideos = document.querySelectorAll('video[autoplay]');
-  if (autoplayVideos.length && !prefersReducedMotion) {
+  // Videos download and play only once they are near the viewport
+  const autoplayVideos = document.querySelectorAll('video[data-autoplay]');
+  if (prefersReducedMotion) {
+    autoplayVideos.forEach((vid) => { vid.controls = true; });
+  } else if (autoplayVideos.length) {
     const videoObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.play().catch(() => {});
+            entry.target.play().catch(() => { entry.target.controls = true; });
           } else {
             entry.target.pause();
           }
